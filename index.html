@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ArogyaLink OPD — Digitising OPD for Government Hospitals in Uttar Pradesh. Built under ABDM / ABHA framework." />
+  <title>Coming Soon | ArogyaLink OPD</title>
+
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:   #0a5c36;
+      --green-mid:    #1a8a52;
+      --green-light:  #2dbb76;
+      --green-pale:   #e8f7ef;
+      --white:        #ffffff;
+      --text-dark:    #0d2b1a;
+      --text-muted:   #4a7560;
+      --gold:         #f0a500;
+      --shadow:       rgba(10, 92, 54, 0.18);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── Animated gradient background ── */
+    body {
+      background: linear-gradient(135deg, #0a5c36 0%, #1a8a52 30%, #0d7a48 60%, #0a5c36 100%);
+      background-size: 400% 400%;
+      animation: gradShift 12s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes gradShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ── Floating particle dots ── */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(110vh) scale(0.8); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* ── Main card ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 20px;
+      box-shadow: 0 24px 80px var(--shadow), 0 4px 20px rgba(0,0,0,0.12);
+      max-width: 680px;
+      width: 100%;
+      padding: 3rem 2.5rem 2.5rem;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    /* ── Logo area ── */
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      text-align: left;
+    }
+
+    .logo-text .brand {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--green-deep);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .logo-text .brand span {
+      color: var(--green-light);
+    }
+
+    .logo-text .product {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ── ABDM badge ── */
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 1rem 0 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      border: 1.5px solid;
+    }
+
+    .badge-abdm {
+      color: var(--green-deep);
+      border-color: var(--green-mid);
+      background: var(--green-pale);
+    }
+
+    .badge-gov {
+      color: #7a5000;
+      border-color: var(--gold);
+      background: #fffbf0;
+    }
+
+    /* ── Tagline & coming soon ── */
+    .tagline {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .coming-soon-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      background: var(--green-pale);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+
+    .headline {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      color: var(--green-deep);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .headline em {
+      font-style: normal;
+      color: var(--green-light);
+    }
+
+    .sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 460px;
+      margin: 0 auto 2rem;
+      line-height: 1.65;
+    }
+
+    /* ── Countdown ── */
+    .countdown-wrap {
+      background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+      border-radius: 14px;
+      padding: 1.5rem 1rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 28px rgba(10,92,54,0.22);
+    }
+
+    .countdown-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 0.9rem;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 64px;
+    }
+
+    .unit-num {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 0.35rem 0.6rem;
+      min-width: 3ch;
+      text-align: center;
+    }
+
+    .unit-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-top: 0.4rem;
+    }
+
+    .sep {
+      font-size: 2rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.4);
+      align-self: center;
+      margin-top: -0.6rem;
+    }
+
+    /* ── Contact section ── */
+    .contact-section {
+      border-top: 1px solid #e2ede8;
+      padding-top: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-heading {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-items {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--green-deep);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-item:hover { color: var(--green-light); }
+
+    .contact-item svg {
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 1.25rem 1rem 1.5rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.3px;
+    }
+
+    footer strong { color: rgba(255,255,255,0.85); }
+
+    /* ── Pulse dot ── */
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-light);
+      margin-right: 0.3rem;
+      animation: pulse 1.8s ease-in-out infinite;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(45,187,118,0.6); }
+      50%       { box-shadow: 0 0 0 6px rgba(45,187,118,0); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 500px) {
+      .card { padding: 2rem 1.25rem 1.75rem; }
+      .logo-icon { width: 48px; height: 48px; }
+      .logo-text .brand { font-size: 1.4rem; }
+      .sep { display: none; }
+      .countdown { gap: 0.5rem; }
+      .unit { min-width: 52px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="wrapper">
+    <div class="card">
+
+      <!-- Logo -->
+      <div class="logo-wrap">
+        <svg class="logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ArogyaLink logo">
+          <!-- Heart with cross — health symbol -->
+          <circle cx="32" cy="32" r="30" fill="#e8f7ef" stroke="#1a8a52" stroke-width="2"/>
+          <!-- Cross -->
+          <rect x="26" y="16" width="12" height="32" rx="3" fill="#0a5c36"/>
+          <rect x="16" y="26" width="32" height="12" rx="3" fill="#0a5c36"/>
+          <!-- Small heart -->
+          <path d="M32 46 C26 40 20 36 20 30 C20 26 23 23 26.5 23 C28.5 23 30.5 24.2 32 26 C33.5 24.2 35.5 23 37.5 23 C41 23 44 26 44 30 C44 36 38 40 32 46Z" fill="#2dbb76" opacity="0.3"/>
+        </svg>
+        <div class="logo-text">
+          <div class="brand">Arogya<span>Link</span></div>
+          <div class="product">OPD Platform</div>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="badge-row">
+        <span class="badge badge-abdm">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4.5" stroke="currentColor" stroke-width="1"/><path d="M5 2.5v2.5l1.5 1" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+          ABDM Compliant
+        </span>
+        <span class="badge badge-gov">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1L9 4H7V9H3V4H1L5 1Z" fill="currentColor" opacity="0.8"/></svg>
+          Govt. of UP Initiative
+        </span>
+        <span class="badge badge-abdm">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5.5L4 7.5L8 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ABHA Integrated
+        </span>
+      </div>
+
+      <!-- Headline -->
+      <div class="coming-soon-label"><span class="live-dot"></span>Coming Soon</div>
+      <h1 class="headline">Digitising OPD for<br><em>Government Hospitals</em></h1>
+      <p class="tagline">Uttar Pradesh's first ABDM-compliant digital OPD platform — making healthcare accessible, paperless, and patient-first.</p>
+
+      <p class="sub">
+        We're working hard to bring ArogyaLink OPD live. Patients, doctors, and hospital admins will soon experience seamless digital outpatient care across UP government hospitals.
+      </p>
+
+      <!-- Countdown -->
+      <div class="countdown-wrap">
+        <div class="countdown-label">Launching in</div>
+        <div class="countdown" id="countdown">
+          <div class="unit"><div class="unit-num" id="cd-days">--</div><div class="unit-label">Days</div></div>
+          <div class="sep">:</div>
+          <div class="unit"><div class="unit-num" id="cd-hours">--</div><div class="unit-label">Hours</div></div>
+          <div class="sep">:</div>
+          <div class="unit"><div class="unit-num" id="cd-mins">--</div><div class="unit-label">Minutes</div></div>
+          <div class="sep">:</div>
+          <div class="unit"><div class="unit-num" id="cd-secs">--</div><div class="unit-label">Seconds</div></div>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="contact-section">
+        <div class="contact-heading">Get in touch</div>
+        <div class="contact-items">
+          <a class="contact-item" href="mailto:rishabh@arogyalink.co.in">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M1 5l7 5 7-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            rishabh@arogyalink.co.in
+          </a>
+          <a class="contact-item" href="tel:+918090669350">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 2h3l1.5 3.5L6 7a8.5 8.5 0 004 4l1.5-1.5L15 11v3a1 1 0 01-1 1C6.268 15 1 9.732 1 3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            +91 80906 69350
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /card -->
+  </div><!-- /wrapper -->
+
+  <footer>
+    <strong>ArogyaLink Technologies Pvt. Ltd.</strong> | Lucknow, Uttar Pradesh
+    <br style="margin-bottom:0.25rem"/>
+    &copy; <span id="yr"></span> All rights reserved. &nbsp;|&nbsp; arogyalink.co.in
+  </footer>
+
+  <script>
+    /* ── Year ── */
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    /* ── Countdown — target: 2025-01-26 (Republic Day launch) ── */
+    /* Update LAUNCH_DATE to your actual launch date */
+    const LAUNCH_DATE = new Date('2026-08-15T00:00:00+05:30'); /* Independence Day 2026 */
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function tick() {
+      const now  = new Date();
+      const diff = LAUNCH_DATE - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent  = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent  = '00';
+        document.getElementById('cd-secs').textContent  = '00';
+        return;
+      }
+
+      const days  = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000)  / 60000);
+      const secs  = Math.floor((diff % 60000)    / 1000);
+
+      document.getElementById('cd-days').textContent  = pad(days);
+      document.getElementById('cd-hours').textContent = pad(hours);
+      document.getElementById('cd-mins').textContent  = pad(mins);
+      document.getElementById('cd-secs').textContent  = pad(secs);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+
+    /* ── Particles ── */
+    const container = document.getElementById('particles');
+    const COUNT = 18;
+
+    for (let i = 0; i < COUNT; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = 20 + Math.random() * 80;
+      p.style.cssText = [
+        `width:${size}px`,
+        `height:${size}px`,
+        `left:${Math.random() * 100}%`,
+        `animation-duration:${10 + Math.random() * 20}s`,
+        `animation-delay:${-Math.random() * 20}s`,
+      ].join(';');
+      container.appendChild(p);
+    }
+  </script>
+</body>
+</html>
